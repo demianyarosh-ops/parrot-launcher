@@ -305,13 +305,20 @@
     Parrot Launcher • Hosted on <a id="footer-github" href="https://github.com">GitHub</a>
   </footer>
 
-  <script>
-    const ghUser = "demianyarosh-ops";
-    const ghRepo = "parrot-launcher";
-    const apiUrl = `https://github.com{ghUser}/${ghRepo}/releases/latest`;
+    <script>
+    const u = "demianyarosh-ops";
+    const r = "parrot-launcher";
+    const repoUrl = "https://" + "github.com" + u + "/" + r;
+    const relUrl = repoUrl + "/releases";
+    const exeUrl = relUrl + "/latest/download/ParrotLauncher.exe";
+    const apiUrl = "https://" + "github.com" + u + "/" + r + "/releases/latest";
+
+    ["nav-releases", "all-ver-btn"].forEach(id => { const el = document.getElementById(id); if (el) el.href = relUrl; });
+    ["nav-github", "footer-github"].forEach(id => { const el = document.getElementById(id); if (el) el.href = repoUrl; });
+    ["dl-btn", "dl-btn-bottom"].forEach(id => { const el = document.getElementById(id); if (el) el.href = exeUrl; });
 
     fetch(apiUrl)
-      .then(r => r.ok ? r.json() : null)
+      .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (!data) return;
         document.getElementById("version-badge").textContent = "Latest Release: " + data.tag_name;
@@ -323,8 +330,8 @@
           document.getElementById("ver-details").textContent = "Version " + data.tag_name + " • Size: " + mb + " MB • Windows 10 / 11 (64-bit)";
           document.getElementById("dl-box-sub").textContent = "Latest build " + data.tag_name + " (" + mb + " MB) — ready for Windows 10 & 11.";
         }
-      })
-      .catch(() => {});
+      }).catch(() => {});
   </script>
 </body>
 </html>
+
