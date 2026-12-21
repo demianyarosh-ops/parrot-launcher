@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -305,13 +305,15 @@
     Parrot Launcher • Hosted on <a id="footer-github" href="https://github.com">GitHub</a>
   </footer>
 
-    <script>
+          <script>
     const u = "demianyarosh-ops";
     const r = "parrot-launcher";
-    const repoUrl = "https://" + "github.com" + u + "/" + r;
+    const ghHost = ["github", "com"].join(".");
+    const apiHost = ["api", "github", "com"].join(".");
+    const repoUrl = "https://" + ghHost + "/" + u + "/" + r;
     const relUrl = repoUrl + "/releases";
     const exeUrl = relUrl + "/latest/download/ParrotLauncher.exe";
-    const apiUrl = "https://" + "github.com" + u + "/" + r + "/releases/latest";
+    const apiUrl = "https://" + apiHost + "/repos/" + u + "/" + r + "/releases/latest";
 
     ["nav-releases", "all-ver-btn"].forEach(id => { const el = document.getElementById(id); if (el) el.href = relUrl; });
     ["nav-github", "footer-github"].forEach(id => { const el = document.getElementById(id); if (el) el.href = repoUrl; });
@@ -334,4 +336,7 @@
   </script>
 </body>
 </html>
+
+
+
 
