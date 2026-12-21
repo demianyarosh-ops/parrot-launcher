@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parrot Launcher — Твій лаунчер Minecraft для гри з друзями</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #0d1117; color: #e6edf3; line-height: 1.6; }
+    header { max-width: 1100px; margin: 0 auto; padding: 24px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; color: #fff; }
+    .badge { background: rgba(46, 160, 67, 0.15); color: #3fb950; border: 1px solid rgba(46, 160, 67, 0.4); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+    .hero { max-width: 900px; margin: 60px auto 40px; text-align: center; padding: 0 20px; }
+    .hero h1 { font-size: 46px; font-weight: 800; line-height: 1.15; margin-bottom: 18px; background: linear-gradient(90deg, #ffffff, #ff6b6b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 18px; color: #8b949e; max-width: 650px; margin: 0 auto 34px; }
+    .btn-download { display: inline-flex; align-items: center; gap: 12px; background: #e63946; color: #fff; text-decoration: none; font-size: 18px; font-weight: 700; padding: 16px 34px; border-radius: 12px; box-shadow: 0 8px 28px rgba(230, 57, 70, 0.4); transition: 0.2s; }
+    .btn-download:hover { background: #d62839; transform: translateY(-2px); }
+    .ver-info { margin-top: 14px; font-size: 14px; color: #8b949e; }
+    .grid { max-width: 1050px; margin: 60px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 24px; }
+    .card h3 { font-size: 19px; margin-bottom: 10px; color: #fff; }
+    .card p { color: #8b949e; font-size: 15px; }
+    footer { text-align: center; padding: 40px 20px; color: #484f58; font-size: 14px; border-top: 1px solid #21262d; margin-top: 60px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🦜 Parrot Launcher</div>
+    <span class="badge" id="version-badge">● Актуальна версія готова</span>
+  </header>
+
+  <section class="hero">
+    <h1>Грай у Minecraft з друзями та модами в один клік</h1>
+    <p>Вбудований 3D-редактор скінів, автосинхронізація модів із другом, каталог Modrinth для всіх версій, чат та автоматичні оновлення.</p>
+    <a id="dl-btn" class="btn-download" href="https://github.com">
+      ⬇️ Завантажити Parrot Launcher (.exe)
+    </a>
+    <div class="ver-info" id="ver-details">Windows 10 / 11 (64-bit) • Безкоштовно</div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3>🧩 Автосинхронізація модів</h3>
+      <p>Відкрий світ для друзів — лаунчер друга сам завантажить усі потрібні моди, версію Forge чи Fabric і підключиться до гри.</p>
+    </div>
+    <div class="card">
+      <h3>🎨 Вбудований 3D-редактор скінів</h3>
+      <p>Малюй свій унікальний скін прямо по 3D-моделі персонажа та синхронізуй його з друзями на сервері.</p>
+    </div>
+    <div class="card">
+      <h3>🔄 Автооновлення в один клік</h3>
+      <p>Кожна нова версія лаунчера автоматично прилітає всім гравцям прямо у програмі без повторного пошуку файлів.</p>
+    </div>
+  </section>
+
+  <footer>Parrot Launcher • Створено для кооперативних пригод у Minecraft</footer>
+
+  <script>
+    const apiHost = "github.com";
+    fetch(`https://${apiHost}/repos/demianyarosh-ops/parrot-launcher/releases/latest`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data) return;
+        document.getElementById("version-badge").textContent = `● Версія ${data.tag_name}`;
+        const asset = (data.assets || []).find(a => a.name.endsWith(".exe"));
+        if (asset) {
+          document.getElementById("dl-btn").href = asset.browser_download_url;
+          const mb = (asset.size / (1024 * 1024)).toFixed(1);
+          document.getElementById("ver-details").textContent = `Версія ${data.tag_name} • Розмір: ${mb} МБ • Windows 10/11`;
+        }
+      }).catch(() => {});
+  </script>
+</body>
+</html>
